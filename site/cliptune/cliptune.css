@@ -1,18 +1,19 @@
+#page{--ct-focus:#9fb8ff;--ct-note:#e3a382}#page[data-v="3"]{--ct-focus:var(--acc);--ct-note:#a85a33}
+#page[data-v="3"] :focus-visible{outline-color:var(--ct-focus)}
 /* ClipTune: the site's tokens (site.css) and its panels, chips and picker; only what the tool adds is here. */
 .ct{padding-block:30px 20px;--tool:var(--c-ac)}
 .ct-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:stretch}
 .ct-intro{padding:28px 30px;border-radius:var(--r-card);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:6px}
 .ct-intro .ic{width:52px;height:52px;border-radius:14px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
 .ct-name{height:26px;width:auto;align-self:flex-start;margin-top:12px}
-.ct-intro h1{margin:10px 0 0;font-size:clamp(24px,3vw,32px);line-height:1.35;font-weight:700}
+.ct-intro h1{text-wrap:balance;margin:10px 0 0;font-size:clamp(24px,3vw,32px);line-height:1.35;font-weight:700}
 .ct-intro p{margin:4px 0 0;color:var(--tx2);max-width:56ch}
-.ct-intro .chips{margin-top:14px}
 /* the drop zone */
 .ct-drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:260px;padding:28px;border-radius:var(--r-card);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:box-shadow .15s,background .15s}
-.ct-drop::before{content:"";position:absolute;inset:12px;border-radius:calc(var(--r-card) - 8px);border:2px dashed var(--line);pointer-events:none}
+.ct-drop::before{content:"";position:absolute;inset:12px;border-radius:calc(var(--r-card) - 12px);border:2px dashed var(--line);pointer-events:none}
 .ct-drop:hover,.ct-drop.over{background:var(--surf2)}
 .ct-drop.over::before{border-color:var(--tx2)}
-.ct-drop:focus-within{outline:2px solid #9fb8ff;outline-offset:3px}
+.ct-drop:focus-within{outline:2px solid var(--ct-focus);outline-offset:3px}
 .ct-drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .ct-drop svg{width:44px;height:44px;fill:none;stroke:var(--tx);stroke-width:1.6;stroke-linejoin:round;margin-bottom:6px}
 .ct-drop svg path{fill:var(--tx);stroke:none}
@@ -38,35 +39,47 @@
 /* switches */
 .ct-sw{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
 .ct-sw input{position:absolute;opacity:0;width:1px;height:1px}
-.ct-sw .tr{flex:none;position:relative;width:46px;height:28px;margin-top:2px;border-radius:999px;background:var(--surf2);box-shadow:inset 0 0 0 2px var(--line);transition:background .15s}
-.ct-sw .tr::after{content:"";position:absolute;top:6px;inset-inline-start:6px;width:16px;height:16px;border-radius:50%;background:var(--tx2);transition:inset-inline-start .15s,width .15s,height .15s,top .15s,background .15s}
+.ct-sw .tr{flex:none;position:relative;width:46px;height:28px;margin-top:2px;border-radius:999px;background:var(--surf2);box-shadow:inset 0 0 0 2px var(--tx2);transition:background-color .15s}
+.ct-sw .tr::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:20px;height:20px;border-radius:50%;background:var(--tx2);transform:scale(.8);transition:transform .15s ease-out,background-color .15s}
 .ct-sw input:checked+.tr{background:var(--acc);box-shadow:none}
-.ct-sw input:checked+.tr::after{inset-inline-start:22px;top:4px;width:20px;height:20px;background:var(--on-acc)}
-.ct-sw input:focus-visible+.tr{outline:2px solid #9fb8ff;outline-offset:3px}
-.ct-sw input:disabled+.tr{opacity:.45}
+.ct-sw input:checked+.tr::after{transform:translateX(18px);background:var(--on-acc)}#page[dir=rtl] .ct-sw input:checked+.tr::after{transform:translateX(-18px)}
+.ct-sw input:focus-visible+.tr{outline:2px solid var(--ct-focus);outline-offset:3px}
+.ct-sw:has(input:disabled){cursor:not-allowed}
+.ct-sw input:disabled+.tr{background:transparent;box-shadow:inset 0 0 0 2px var(--line);opacity:1;background-image:repeating-linear-gradient(135deg,transparent 0 5px,var(--line) 5px 7px)}
+.ct-sw input:disabled+.tr::after{background:var(--line)}
+.ct-sw:has(input:disabled) b,.ct-sw:has(input:disabled) small:not(.ct-why){opacity:.6}
+.ct-why{font-weight:600;color:var(--tx)!important;margin-bottom:2px}
+.ct-why[hidden],.ct-tech[hidden],.ct-nopre[hidden],.ct-done video[hidden]{display:none}
+.ct-nopre{margin:0 0 8px;padding:14px 16px;border-radius:var(--r-panel);background:var(--surf2)}
+.ct-tech{margin:4px 0 10px}
+.ct-tech summary{display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;color:var(--tx2);font-size:14px;font-weight:600;list-style:none}
+.ct-tech summary::-webkit-details-marker{display:none}
+.ct-tech summary::before{content:"+";font-family:var(--en);font-size:17px;width:14px;text-align:center}
+.ct-tech[open] summary::before{content:"−"}
+.ct-tech summary:focus-visible{outline:2px solid var(--ct-focus);outline-offset:2px;border-radius:6px}
 .ct-sw b{display:block;font-weight:600}
 .ct-sw small{display:block;color:var(--tx2);font-size:13.5px;line-height:1.6}
-.ct-warn{margin:0 0 6px;padding:12px 14px;border-radius:14px;background:var(--surf2);box-shadow:inset 3px 0 0 #e3a382;font-size:14px;color:var(--tx)}
-#page[dir=rtl] .ct-warn{box-shadow:inset -3px 0 0 #e3a382}
+.ct-warn{margin:0 0 6px;padding:12px 14px;border-radius:14px;background:var(--surf2);box-shadow:inset 3px 0 0 var(--ct-note);font-size:14px;color:var(--tx)}
+#page[dir=rtl] .ct-warn{box-shadow:inset -3px 0 0 var(--ct-note)}
 .ct-h3{margin:18px 0 8px;font-size:15px;font-weight:600;color:var(--tx2)}
 .ct-plan{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:6px}
 .ct-plan li{display:flex;gap:10px;align-items:baseline;font-size:14.5px}
 .ct-plan li::before{content:"";flex:none;width:7px;height:7px;margin-top:9px;border-radius:50%;background:var(--tx2)}
-.ct-plan li.note::before{background:#e3a382}
+.ct-plan li.note::before{background:var(--ct-note)}
 .ct-plan .ltr{font-weight:600}
 .panel .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .btn[disabled]{opacity:.5;cursor:default}
 /* progress */
 .ct-prog{margin-top:16px;display:grid;gap:8px}
 .ct-bar{height:10px;border-radius:999px;background:var(--surf2);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
-.ct-bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--acc);transition:width .25s}
+.ct-bar i{display:block;height:100%;width:100%;border-radius:inherit;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .25s linear}#page[dir=rtl] .ct-bar i{transform-origin:right}
 .ct-progtx{display:flex;justify-content:space-between;gap:10px;color:var(--tx2);font-size:14px;font-variant-numeric:tabular-nums}
 .ct-prog .btn{justify-self:start}
 .ct-done{margin-top:16px}
 .ct-done video{display:block;width:100%;max-height:420px;border-radius:var(--r-panel);background:#000}
 .ct-alert{margin:16px 0 0;padding:14px 16px;border-radius:var(--r-panel);background:var(--surf);box-shadow:inset 0 0 0 1px #d9a3b1;color:var(--tx)}
 /* steps */
-.ct-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ct-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
 .ct-step{border-radius:var(--r-panel);background:var(--surf);box-shadow:inset 0 0 0 1px var(--line)}
 .ct-step summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 18px;cursor:pointer}
 .ct-step summary::-webkit-details-marker{display:none}
@@ -81,3 +94,14 @@ footer .wrap.ct-credit{display:block;line-height:1.7}
 .ct-credit a{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:900px){.ct-hero,.ct-work,.ct-steps{grid-template-columns:1fr}.ct-drop{min-height:200px}}
 @media (prefers-reduced-motion:reduce){.ct-bar i,.ct-sw .tr,.ct-sw .tr::after{transition:none}}
+#work,#how,#tips,#tool,#done,#prog,#err{scroll-margin-top:80px;scroll-margin-bottom:16px}.ct-done .acts{margin:12px 0 4px}
+.ct button,.ct-drop,.ct-sw,.ct-step summary,.ct-tech summary{touch-action:manipulation}
+#how .shead h2{text-wrap:balance}
+.ct p,.ct-step p,.ct-sw small,.ct-plan li{text-wrap:pretty}.ct-specs dd{font-variant-numeric:tabular-nums}
+/* small feedback: press, and panels that appear fade in once (not with reduced motion) */
+.ct .dirs button{min-height:40px;min-width:40px}
+.ct .btn,.ct .dirs button{transition:transform .1s ease-out}
+.ct .btn:active,.ct .dirs button:active:not(:disabled){transform:scale(.97)}
+@keyframes ct-in{from{opacity:0;transform:translateY(6px)}}@keyframes ct-fade{from{opacity:0}}
+.ct-work,.ct-prog,.ct-done,.ct-alert,.ct-warn{animation:ct-in .22s cubic-bezier(.23,1,.32,1)}
+@media (prefers-reduced-motion:reduce){.ct .btn,.ct .dirs button{transition:none}.ct .btn:active,.ct .dirs button:active{transform:none}.ct-work,.ct-prog,.ct-done,.ct-alert,.ct-warn{animation:ct-fade .2s ease}}

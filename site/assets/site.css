@@ -106,7 +106,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 footer li a{display:inline-flex;align-items:center;min-height:36px;font-size:14.5px;color:var(--tx)}
 footer li a:hover{text-decoration:underline}
 .dev{display:flex;gap:12px;align-items:center}
-.dev .m{width:44px;height:44px}.dev .n{height:18px;display:block}.dev small{color:var(--tx2)}
+.dev .m{width:44px;height:44px}.dev .n{height:18px;display:block}.dev .n.lt{display:none}#page[data-v="3"] .dev .n.lt{display:block}#page[data-v="3"] .dev .n.dk{display:none}.dev small{color:var(--tx2)}
 
 /* ===== One system, three directions =====
    Every colour and radius comes from these tokens; a direction only swaps them.

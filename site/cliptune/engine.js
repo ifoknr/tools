@@ -6,7 +6,12 @@
 // encoding); 'encode' makes a new 1080p H.264 picture (and maps HDR to SDR).
 // Nothing is uploaded: the file is read in pieces from the disk. The re-encoded file is written to the
 // browser's private storage (OPFS) where it can be, otherwise kept as Blobs.
-import * as MB from './vendor/mediabunny/mediabunny.min.js';
+// Mediabunny (about 740 KB) loads only when it is first needed (a file is picked), not with the page.
+let MB = null;
+export async function loadMediabunny() {
+  if (!MB) MB = await import('./vendor/mediabunny/mediabunny.min.js');
+  return MB;
+}
 import { Processor, glSupport } from './gl.js';
 import { boxHeaderAt, fastStart, describeMoov } from './mp4.js';
 import { ghostFrames, blobSource, partsToBlob, DEFAULT_MULTIPLIER, GhostError } from './ghost.js';
@@ -92,6 +97,7 @@ const openInput = (file) => new MB.Input({ source: new MB.BlobSource(file), form
 
 /** The inspector: what the file is, read from its headers and packet index (no decoding). */
 export async function inspect(file) {
+  await loadMediabunny();
   const input = openInput(file);
   try {
     let format;
@@ -163,6 +169,7 @@ export async function pickEncoder({ w, h, fps, bitrate }) {
 
 /** How the audio is handled: re-encoded to AAC 48 kHz, copied as it is, or left out (and why). */
 export async function planAudio(info) {
+  await loadMediabunny();
   const a = info.audio;
   if (!a) return { mode: 'none', reason: 'no-audio' };
   const isAac = a.codec === 'aac';
@@ -336,6 +343,7 @@ const abortError = () => new DOMException('Canceled', 'AbortError');
  * frames, seconds, path }.
  */
 export async function run(file, info, opts, onProgress, signal) {
+  await loadMediabunny();
   const p = await plan(info, opts);
   if (p.mode === 'copy') return runCopy(file, p, onProgress, signal);
   if (!p.enc) throw new UserError('no-encoder');
@@ -532,6 +540,7 @@ async function runCopy(file, p, onProgress, signal) {
 
 /** The copy through Mediabunny, for fragmented files. Audio priming may be trimmed here (see notes). */
 async function runCopyMediabunny(file, p, onProgress, signal, started) {
+  await loadMediabunny();
   let input = null, output = null, conv = null, collector = null, moov = null;
   const onAbort = () => { if (conv) conv.cancel().catch(() => {}); };
   try {
