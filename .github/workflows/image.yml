@@ -26,6 +26,13 @@ jobs:
           for f in site/assets/common.js site/assets/live.js site/assets/tool.js; do node --check "$f"; done
           node --check site/app/app.js
           for f in site/fastboot/*.js; do node --check "$f"; done
+          for f in site/cliptune/*.js; do node --check "$f"; done
+          node scripts/test_cliptune_mp4.mjs
+          node scripts/test_cliptune_ghost.mjs
+          node scripts/test_cliptune_remux.mjs
+          # cliptune-headers.conf must match security-headers.conf except for the CSP line
+          diff <(grep -v -e '^#' -e 'Content-Security-Policy' security-headers.conf) <(grep -v -e '^#' -e 'Content-Security-Policy' cliptune-headers.conf)
+          test "$(grep -c 'Content-Security-Policy' cliptune-headers.conf)" = 1
           node -e "const d=JSON.parse(require('fs').readFileSync('site/app/library.json'));if(d.items.length<100||d.categories.length<10)process.exit(1);console.log('library:',d.items.length,'entries')"
           python3 -m unittest discover -s scripts
 

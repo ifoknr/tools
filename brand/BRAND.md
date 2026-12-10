@@ -39,6 +39,7 @@ says otherwise. **ifoknr.com uses a new mark and name** (since 30 Oct 2026):
 | NextWheel | radar sweep around a steering wheel | `icons/nextwheel.svg` |
 | NextCore | speed gauge with a bolt | `icons/nextcore.svg`; launcher layers in `nextcore/` (`mono.svg` and `white.svg` stay one colour) |
 | Companion | phone with a puzzle piece | `icons/companion.svg` |
+| ClipTune | upright video frame with a play triangle and an upload arrow | `icons/cliptune.svg` |
 
 **Since 9 Nov 2026 the three Fastboot Studio apps have glass icons** (the grey drawings above stay
 for the root tools). One family: a glass object on a glass tile, with a white glyph in the dark

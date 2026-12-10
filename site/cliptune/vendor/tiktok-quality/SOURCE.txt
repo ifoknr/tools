@@ -1,0 +1,6 @@
+tiktok-quality 1.0.0 by Bastien GIMBERT, MIT licence (LICENSE in this folder).
+https://github.com/BastienGimbert/tiktok-quality (commit 5fc3907, "v1.0.0")
+
+ClipTune's ../../ghost.js is a JavaScript port of its src/tiktok_quality/transform.py,
+mp4/parser.py and mp4/builder.py (the "ghost frames" option). No Python file is served;
+the differences from the original are listed at the top of ghost.js.

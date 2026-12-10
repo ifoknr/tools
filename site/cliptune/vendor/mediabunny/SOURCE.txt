@@ -1,0 +1,5 @@
+Mediabunny 1.66.6 (MPL-2.0), unmodified.
+mediabunny.min.js     = dist/bundles/mediabunny.min.mjs from the npm package mediabunny@1.66.6
+mediabunny.worker.js  = dist/bundles/mediabunny.worker.js from the same package
+Source code: https://github.com/Vanilagy/mediabunny (tag v1.66.6) and https://www.npmjs.com/package/mediabunny/v/1.66.6
+Package tarball sha256: 02680d7ea8a8b0e8889dc0ef1260ca9d192453d12e9c4ff7bb09ed370f5718a8
